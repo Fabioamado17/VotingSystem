@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.votingsystem.registration.grpc";
+option java_outer_classname = "VoterProto";
+
+package voting;
+
+service VoterRegistrationService {
+  rpc IssueVotingCredential (VoterRequest) returns (VoterResponse);
+}
+
+message VoterRequest {
+  string citizen_card_number = 1;
+}
+
+message VoterResponse {
+  bool is_eligible = 1;
+  string voting_credential = 2;
+}

@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: gateway-service
+
+server:
+  port: 8080
+
+grpc:
+  client:
+    registration-service:
+      address: 'static://localhost:9092'
+      negotiationType: PLAINTEXT
+    voting-service:
+      address: 'static://localhost:9090'
+      negotiationType: PLAINTEXT
+
+logging:
+  level:
+    root: INFO
+    com.votingsystem: DEBUG
+    io.grpc: DEBUG

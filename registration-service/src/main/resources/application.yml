@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: registration-service
+
+grpc:
+  server:
+    port: 9092
+
+logging:
+  level:
+    root: INFO
+    com.votingsystem: DEBUG

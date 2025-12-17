@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Votação</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Sistema de Votação</h1>
+
+        <!-- Registration Section -->
+        <section id="registration-section" class="card">
+            <h2>1. Registar para Votar</h2>
+            <div class="form-group">
+                <label for="citizenCardNumber">Número do Cartão de Cidadão:</label>
+                <input type="text" id="citizenCardNumber" placeholder="Insira o seu número do cartão de cidadão">
+            </div>
+            <button id="registerBtn" class="btn btn-primary">Obter Credencial de Voto</button>
+            <div id="registrationResult" class="result-box"></div>
+        </section>
+
+        <!-- Voting Section -->
+        <section id="voting-section" class="card">
+            <h2>2. Submeter o Seu Voto</h2>
+            <div class="form-group">
+                <label for="votingCredential">Credencial de Voto:</label>
+                <input type="text" id="votingCredential" placeholder="Insira a sua credencial de voto" readonly>
+            </div>
+            <div class="form-group">
+                <label>Seleccionar Candidato:</label>
+                <div id="candidatesList"></div>
+            </div>
+            <button id="voteBtn" class="btn btn-success" disabled>Submeter Voto</button>
+            <div id="voteResult" class="result-box"></div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="card">
+            <h2>3. Ver Resultados</h2>
+            <button id="refreshResultsBtn" class="btn btn-secondary">Actualizar Resultados</button>
+            <div id="resultsDisplay"></div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  registration-service:
+    build:
+      context: ./registration-service
+      dockerfile: Dockerfile
+    container_name: registration-service
+    ports:
+      - "9092:9092"
+    networks:
+      - voting-network
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    restart: unless-stopped
+
+  voting-service:
+    build:
+      context: ./voting-service
+      dockerfile: Dockerfile
+    container_name: voting-service
+    ports:
+      - "9090:9090"
+    networks:
+      - voting-network
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    restart: unless-stopped
+
+  gateway-service:
+    build:
+      context: ./gateway-service
+      dockerfile: Dockerfile
+    container_name: gateway-service
+    ports:
+      - "8080:8080"
+    networks:
+      - voting-network
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    depends_on:
+      - registration-service
+      - voting-service
+    restart: unless-stopped
+
+networks:
+  voting-network:
+    driver: bridge
