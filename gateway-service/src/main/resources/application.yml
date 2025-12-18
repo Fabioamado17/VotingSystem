@@ -8,11 +8,11 @@ server:
 grpc:
   client:
     registration-service:
-      address: 'static://localhost:9092'
-      negotiationType: PLAINTEXT
+      address: 'static://ken01.utad.pt:9091'
+      negotiationType: TLS
     voting-service:
-      address: 'static://localhost:9090'
-      negotiationType: PLAINTEXT
+      address: 'static://ken01.utad.pt:9091'
+      negotiationType: TLS
 
 logging:
   level:
